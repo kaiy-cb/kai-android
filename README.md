@@ -15,6 +15,24 @@ git clone https://github.com/kaiy-cb/kai-android.git
 >
 > 本仓库是**开源客户端源码**（自己构建、模型 BYOK）；官方版是作者提供的在线服务，两者互不影响。
 
+<details>
+<summary><b>English</b> — open-source AI agent for Android (short version)</summary>
+
+**KAI** is an open-source general-purpose AI agent that runs on an Android phone. It has real terminal
+and file tools, can automate app UIs (Accessibility / root / Shizuku), ships a built-in Ubuntu
+environment via PRoot, and supports MCP, skills, sub-agents and approval gates. Models are BYOK
+(OpenAI-compatible / Anthropic / Gemini).
+
+Server-side features (accounts, cloud sync, remote build, hosted prompts/skills, plugin market,
+in-app updates) are **not included**; the client works fully offline in BYOK mode.
+
+- License: **AGPL-3.0**
+- Build: JDK 21 + Android SDK 36, `./gradlew assembleDebug` (see `docs/BUILD.md`)
+- Self-hosted backend integration: `docs/BACKEND-INTEGRATION.md`
+- Official hosted version (accounts / cloud, ready to use): <https://kaibot.top/>
+
+</details>
+
 **本项目是客户端源码仓库**。作者线上运营时用到的账号/会员/云同步/云端构建/插件市场/
 云端系统提示词正文与技能包等后端服务**不在本仓库内**。客户端里这些功能的代码被保留为
 "未配置即禁用"：除上方作者主动公开的官网入口外，仓库不包含任何私有后端接口地址或密钥，
