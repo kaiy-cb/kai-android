@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "kai.game-cheat-pack",
+  "name": "游戏辅助开发",
+  "version": 1,
+  "author": "KAI 内置",
+  "description": "内存修改/协议分析/自动化三类游戏辅助模板（自有设备、授权环境）。",
+  "prompt": "【插件·游戏辅助开发】按三类处理：①内存修改：先定位进程/so 基址/数值类型，只读优先，找指针链或特征码后再写；②协议分析：capture_workbench 抓包→归类明文/压缩/加密/TLS→定位关键请求→静态+动态还原签名/加密→重放验证；③自动化操作：截图/控件树定位→点击滑动→每步可验证，不硬编码分辨率。只用于自有设备或授权测试环境，不攻击线上服务/不破坏他人体验；交付含目标版本、环境、关键地址或协议字段、复现步骤、风险与限制。",
+  "skill_refs": ["game-cheat-dev", "game-hacking", "android-memory", "game-reverse-workflow"]
+}

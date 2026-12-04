@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  明文流量策略：
+  - base-config 允许 cleartext：BYOK 的模型供应商可能用局域网 http（如本机 Ollama、LM Studio），
+    这是用户自己的配置，属于产品能力；
+  - 自建后端地址在代码层另有 https + host 校验（KaiEndpointGuard），
+    仓库不内置任何私有域名，所以这里不再写死 domain-config。
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

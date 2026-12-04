@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  无障碍服务只用于「按需」感知/操作：屏幕树 dump、截图、手势（见 AgentAccessibilityService）。
+  onAccessibilityEvent 是空实现，服务不靠事件流工作——所以只保留窗口状态变化（最保守的一类），
+  不订阅 contentChanged/clicked/scrolled 等高频事件，避免持续唤醒耗电。
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault|flagReportViewIds|flagIncludeNotImportantViews|flagRetrieveInteractiveWindows"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="true"
+    android:canTakeScreenshot="true"
+    android:description="@string/a11y_description"
+    android:notificationTimeout="250" />

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- 仅 debug 构建注册的调试入口，用于命令行验证屏幕读取/截图/root -->
+        <receiver
+            android:name="com.mobileagent.DebugReceiver"
+            android:permission="android.permission.DUMP"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.mobileagent.DEBUG" />
+            </intent-filter>
+        </receiver>
+        <receiver
+            android:name="com.mobileagent.security.DebugSecurityReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.mobileagent.KAI_SELFTEST" />
+            </intent-filter>
+        </receiver>
+        <!-- 品牌方案预览页只在 debug 包里存在（选名字/图标时用的内部工具，正式包不该带） -->
+        <activity
+            android:name=".ui.brand.BrandPreviewActivity"
+            android:exported="false"
+            android:label="品牌方案预览" />
+    </application>
+</manifest>
+

@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 机长：罗盘 + 四道肩章 -->
+    <path android:strokeColor="#E9C46A" android:strokeWidth="5" android:fillColor="#00000000"
+        android:pathData="M54,22 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0" />
+    <path android:fillColor="#E9C46A" android:pathData="M54,16 L60,26 L54,36 L48,26 Z" />
+    <path android:fillColor="#E9C46A" android:pathData="M34,50 h40 v5 h-40 z" />
+    <path android:fillColor="#E9C46A" android:pathData="M34,60 h40 v5 h-40 z" />
+    <path android:fillColor="#E9C46A" android:pathData="M34,70 h40 v5 h-40 z" />
+    <path android:fillColor="#E9C46A" android:pathData="M34,80 h40 v5 h-40 z" />
+</vector>

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "id": "kai.dev-delivery",
+  "name": "开发交付检查",
+  "version": 1,
+  "author": "KAI 内置",
+  "description": "软件/网页/前后端开发的最小可运行→构建→验收→交付套路。",
+  "prompt": "【插件·开发交付检查】开发任务按顺序：先读现有代码/项目再改；先做最小可运行版本；多文件先拆步（结构→实现→联调→验收）；改完必须有证据（构建日志/测试结果/截图/读回文件）；交付说明列出改了什么文件、怎么运行、怎么验证、还差什么。不要只口头声称完成。",
+  "skill_refs": ["android-native-dev", "frontend", "testing", "code-review", "verification-before-completion"],
+  "mcp_presets": [
+    { "name": "context7", "url": "https://mcp.context7.com/mcp", "note": "查库/框架最新文档（免 Key，有限速）" },
+    { "name": "deepwiki", "url": "https://mcp.deepwiki.com/mcp", "note": "问公开 GitHub 仓库的文档与实现" }
+  ]
+}

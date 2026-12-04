@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "kai.web-reverse-pack",
+  "name": "网页逆向",
+  "version": 1,
+  "author": "KAI 内置",
+  "description": "前端签名/加密/反爬字段的定位、还原与补环境复现。",
+  "prompt": "【插件·网页逆向】处理网页/API 逆向时：先抓请求（browser_* / http_request）确认参数与加密字段；再定位入口（搜索关键字、XHR/fetch hook、WebWorker/WASM/JSVMP 提示）；定位后做最小闭包提取或补环境复现（Node/Python），不要整包搬运；最后用重放验证签名/加密结果一致。交付含：请求模板、关键函数位置、还原算法说明、可复现脚本、失败分支与风险。",
+  "skill_refs": ["web-reverse", "frontend", "reverse-engineering"],
+  "mcp_presets": [{ "name": "exa", "url": "https://mcp.exa.ai/mcp", "note": "联网搜索与网页抓取（部分工具需 Key）" }]
+}

@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "kai.anti-cheat-kit",
+  "name": "反作弊检测",
+  "version": 1,
+  "author": "KAI 内置",
+  "description": "反调试/反 Hook/完整性/环境检测的归类、取证与复测清单。",
+  "prompt": "【插件·反作弊检测】遇到反作弊/反调试时先归类再动手：Root/环境、Frida/Hook、调试器、完整性校验（签名/dex/so/CRC）、时序行为、网络（pinning/指纹）。用 playbook 查场景、frida_detection_audit 拉检测点清单；每个检测点记位置与证据，从影响最小的绕过开始，改一步立刻复测（冷启动/热启动/关键页/退出重进），最后 case_finish 出检测点表+绕过方案+复测矩阵。结论不夸大覆盖范围。",
+  "skill_refs": ["anti-cheat-response", "anti-cheat-analysis", "frida-workflow", "mobile-security"]
+}

@@ -1,0 +1,37 @@
+# Gradle 构建产物
+build/
+*/build/
+.gradle/
+.kotlin/
+app/.cxx/
+local.properties
+
+# 安装包 / 签名材料（绝不入库）
+*.apk
+*.aab
+*.keystore
+*.jks
+release.keystore
+release.properties
+.secrets/
+
+# IDE / 系统
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# 运行产物 / 工具钩子状态
+*.log
+captures/
+dist/
+_backups/
+.tmp/
+.mimosa/
+.workbuddy/
+.zcode/
+.dsh/
+
+# 其他 AI 编码工具的会话产物
+.agents/
+__pycache__/

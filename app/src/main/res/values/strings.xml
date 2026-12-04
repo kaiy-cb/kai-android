@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KAI</string>
+    <string name="a11y_description">KAI 使用无障碍服务读取当前屏幕内容（文字与控件信息），以便替你完成手机上的操作任务。屏幕内容仅在本机处理，并仅发送给你自己配置的 AI 服务商。</string>
+    <string name="ime_label">KAI 输入（Agent 专用）</string>
+    <string name="notif_channel_name">任务执行</string>
+    <string name="notif_channel_desc">执行任务时显示的常驻通知</string>
+    <string name="notif_title">KAI 正在执行任务</string>
+    <string name="notif_stop">停止</string>
+    <!-- 桌面长按快捷方式 -->
+    <string name="shortcut_new_chat_short">新对话</string>
+    <string name="shortcut_new_chat_long">新建一个对话</string>
+    <string name="shortcut_voice_short">语音提问</string>
+    <string name="shortcut_voice_long">打开 KAI 并开始语音输入</string>
+    <string name="shortcut_tasks_short">任务看板</string>
+    <string name="shortcut_tasks_long">查看正在运行的任务</string>
+</resources>

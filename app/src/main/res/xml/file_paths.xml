@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- 可分享给外部 App 的目录：覆盖 /sdcard 与 /storage/emulated/0 下的生成文件 -->
+    <external-path name="sdcard" path="." />
+    <external-files-path name="ext_files" path="." />
+    <files-path name="files" path="." />
+    <cache-path name="cache" path="." />
+</paths>

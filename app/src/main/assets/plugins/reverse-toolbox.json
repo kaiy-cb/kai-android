@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "kai.reverse-toolbox",
+  "name": "逆向工具箱",
+  "version": 1,
+  "author": "KAI 内置",
+  "description": "APK/SO/协议逆向的固定工作流：先分诊再动态，取证留痕。",
+  "prompt": "【插件·逆向工具箱】处理 APK/SO/协议逆向时按固定顺序：①apk_info/apk_analyze 看包结构、加固、il2cpp、so；②按需 probe_env/frida_env 准备工具链；③静态定位到类/方法/偏移后再 frida_template→frida_run 动态验证；④每个结论用 case_note 记证据（命令输出/日志/地址）；⑤不要一上来就 hook，也不要为找模板翻用户目录。交付必须含：目标信息、关键地址/偏移、可复跑脚本/命令、证据与失败分支。",
+  "skill_refs": ["apk-triage", "frida-workflow", "android-reverse", "reverse-engineering"]
+}

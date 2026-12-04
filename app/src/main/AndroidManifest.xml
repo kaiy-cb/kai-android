@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 应用内更新：下载新 APK 后拉起系统安装器（安装与否在系统界面由用户确认，不静默安装） -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- 定时任务（P2-11）：AlarmManager 不跨重启存活，开机广播后重排 schedules.txt 里的闹钟 -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- 定时任务（P2-11）：精确闹钟到点投递；被撤权时退化为不精确闹钟 -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- 任务完成/需要确认时，锁屏状态下直接亮屏弹出（解锁时系统会退化成横幅通知） -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- 内置离线语音识别（Vosk）需要麦克风 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- 文件/终端工具读取共享存储（/sdcard）。无此权限时回退到 root。 -->
+    <uses-permission
+        android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+        tools:ignore="ScopedStorage" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <!-- 执行浮层 v2（"灵动岛"）：Agent 去操作别的 App 时，在屏幕顶部显示当前动作与计划。
+         只在 KAI 不在前台且有任务运行时出现；没授权时整体静默。 -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <!-- 允许查询可启动的应用（供 open_app / list_apps 工具使用） -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!--
+          回答朗读（2026-11-11）：Android 11+ 的包可见性限制会让 TextToSpeech 绑定
+          语音引擎时直接返回 ERROR(-1)。不声明这条 intent，真机上「朗读」永远初始化失败，
+          且日志只有一句 status=-1，很容易误判成"设备没有语音引擎"。
+        -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".App"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MobileAgent"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:usesCleartextTraffic="true"
+        android:extractNativeLibs="true"><!-- proot 以 native 库形式随包分发（~0.2MB），必须解压到磁盘才能执行
+             （Android 10+ App 数据目录内的文件禁止 exec，nativeLibraryDir 是唯一可执行位） -->
+
+        <!-- 深色模式/字体缩放/密度/分屏尺寸变化不重建 Activity：Compose 会从 LocalConfiguration
+             拿到新值自行重组；Activity 重建会丢掉聊天页未发送的附件（remember 状态）。
+             screenSize/screenLayout/smallestScreenSize：分屏/多窗口 resize 也不再重建（审计 P2-10）。 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:configChanges="uiMode|fontScale|density|locale|orientation|screenSize|screenLayout|smallestScreenSize"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- 桌面长按图标快捷方式（新对话 / 语音提问 / 任务看板） -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+            <!-- 系统入口：任意 App 里选中文字点「KAI」→ 新建话题、文字进输入框（不自动发送） -->
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <!-- 系统入口：任意 App 分享文本到 KAI → 同上 -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- 「看屏幕」：系统数字助手入口（ACTION_ASSIST）。透明 Activity 在原界面之上截屏，
+             再把截图交给主界面新建会话提问。注：需要用户把 KAI 设为默认数字助手；国产 ROM 可能限制。 -->
+        <activity
+            android:name=".security.LookScreenActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.ASSIST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- 内置浏览器：Agent 与用户共用的 WebView（登录/翻页/填表/截图）。
+             独立 Activity 是为了让 WebView 生命周期稳定；不允许从外部调起。 -->
+        <activity
+            android:name=".browser.BrowserActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+            android:theme="@style/Theme.MobileAgent" />
+
+        <!-- 持久终端界面：用户可接管 Agent 正在跑的 shell 会话 -->
+        <activity
+            android:name=".terminal.TerminalActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize"
+            android:theme="@style/Theme.MobileAgent" />
+
+        <service
+            android:name=".service.AgentAccessibilityService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/accessibility_service_config" />
+        </service>
+
+        <!-- Agent 专用输入法（root 通道输入中文用）：不画键盘，只把文本提交进当前输入框。
+             只有 root 通道需要输入非 ASCII 文本时才会被临时启用并切回原输入法。 -->
+        <service
+            android:name=".input.AgentImeService"
+            android:exported="true"
+            android:label="@string/ime_label"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/ime_config" />
+        </service>
+
+        <service
+            android:name=".service.AgentForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="ai_agent_task_execution" />
+        </service>
+
+        <!-- 通知触发任务（P2-10）：监听通知 → 按 files/triggers/notifications.txt 规则投递任务。
+             需要用户手动开启「通知使用权」；没开启时系统不会绑定，功能整体静默。 -->
+        <service
+            android:name=".service.NotificationTriggerService"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- 定时任务到点投递（P2-11）：闹钟到点 → 核对任务行还在 → 投递到会话执行 -->
+        <receiver
+            android:name=".service.TaskAlarmReceiver"
+            android:exported="false" />
+
+        <!-- 定时任务重启恢复（P2-11）：开机后重排闹钟（AlarmManager 不跨重启存活）。
+             只接系统开机广播；exported=false 仍能收到系统广播，且不接受第三方伪造。 -->
+        <receiver
+            android:name=".service.BootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Shizuku 免 root 通道：Shizuku 应用经这个 Provider 识别本应用并下发 binder/授权。
+             没装 Shizuku 时整个通道静默，不影响任何功能。 -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+
+    </application>
+
+</manifest>
+
